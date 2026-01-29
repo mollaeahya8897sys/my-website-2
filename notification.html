@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <title>Notifications | onetimeworker.com</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont;
+      background: #f4f6f8;
+      color: #222;
+    }
+
+    .header {
+      background: #ffffff;
+      padding: 14px 16px;
+      font-size: 18px;
+      font-weight: 600;
+      border-bottom: 1px solid #e5e5e5;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .header span {
+      font-size: 22px;
+    }
+
+    .container {
+      padding: 12px;
+    }
+
+    .notification {
+      background: #ffffff;
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 10px;
+      display: flex;
+      gap: 12px;
+      border-left: 4px solid transparent;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+    }
+
+    .notification.unread {
+      border-left-color: #0d6efd;
+      background: #f0f6ff;
+    }
+
+    .icon {
+      font-size: 22px;
+      margin-top: 2px;
+    }
+
+    .content {
+      flex: 1;
+    }
+
+    .content p {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.4;
+    }
+
+    .content strong {
+      font-weight: 600;
+    }
+
+    .time {
+      font-size: 12px;
+      color: #777;
+      margin-top: 4px;
+    }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #ffffff;
+      display: flex;
+      border-top: 1px solid #ddd;
+    }
+
+    .bottom-nav a {
+      flex: 1;
+      text-align: center;
+      padding: 8px 0;
+      text-decoration: none;
+      color: #555;
+      font-size: 12px;
+    }
+
+    .bottom-nav a.active {
+      color: #0d6efd;
+      font-weight: 600;
+    }
+
+    .bottom-nav a span {
+      font-size: 20px;
+      display: block;
+    }
+
+    .spacer {
+      height: 65px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Header -->
+  <div class="header">
+    <div>🔔 Notifications</div>
+    <span>✔</span>
+  </div>
+
+  <!-- Notifications -->
+  <div class="container">
+
+    <!-- Job Approved -->
+    <div class="notification unread">
+      <div class="icon">✅</div>
+      <div class="content">
+        <p>
+          আপনার আবেদন করা কাজটি <strong>Approved</strong> হয়েছে।
+        </p>
+        <div class="time">৫ মিনিট আগে</div>
+      </div>
+    </div>
+
+    <!-- Nearby Job -->
+    <div class="notification unread">
+      <div class="icon">📍</div>
+      <div class="content">
+        <p>
+          আপনার এলাকায় নতুন কাজ পোস্ট হয়েছে – <strong>দোকানে হেল্প দরকার</strong>
+        </p>
+        <div class="time">১০ মিনিট আগে · মিরপুর</div>
+      </div>
+    </div>
+
+    <!-- Review -->
+    <div class="notification">
+      <div class="icon">⭐</div>
+      <div class="content">
+        <p>
+          একজন জব প্রভাইডর আপনার প্রোফাইলে <strong>5★ রিভিউ</strong> দিয়েছে।
+        </p>
+        <div class="time">১ ঘন্টা আগে</div>
+      </div>
+    </div>
+
+    <!-- Another Nearby Job -->
+    <div class="notification">
+      <div class="icon">🧰</div>
+      <div class="content">
+        <p>
+          আশেপাশে কাজ পাওয়া গেছে – <strong>ইভেন্টে ১ দিনের কাজ</strong>
+        </p>
+        <div class="time">আজ · ধানমন্ডি</div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="spacer"></div>
+
+  <div class="bottom-nav">
+  <a href="index.html" class="nav-item active">
+    <span class="nav-icon">🏠</span>
+    <span class="nav-text"></span>
+  </a>
+  <a href="message.html" class="nav-item">
+    <span class="nav-icon">💬</span>
+    <span class="nav-text"></span>
+  </a>
+  <a href="dashboard.html" class="nav-item">
+    <span class="nav-icon">📊</span>
+    <span class="nav-text"></span>
+  </a>
+  <a href="notification.html" class="nav-item">
+    <span class="nav-icon">🔔</span>
+    <span class="nav-text"></span>
+  </a>
+  <a href="profile.html" class="nav-item">
+    <span class="nav-icon">👤</span>
+    <span class="nav-text"></span>
+  </a>
+</div>
+
+</body>
+</html>

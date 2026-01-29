@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>User Profile | onetimeworker.com</title>
+
+<style>
+body{
+  margin:0;
+  font-family: Arial, "Noto Sans Bengali", sans-serif;
+  background:#f3f5f8;
+  color:#222;
+}
+.container{
+  max-width:420px;
+  margin:0 auto;
+  padding-bottom:90px;
+  position: relative;
+}
+
+/* Edit Profile Button */
+.edit-profile-btn {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  background: rgba(255, 255, 255, 0.2);
+  color: white;
+  padding: 6px 14px;
+  border-radius: 20px;
+  text-decoration: none;
+  font-size: 13px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  z-index: 10;
+}
+
+/* Profile Header */
+.profile-header{
+  background:#0A7CFF;
+  color:#fff;
+  padding:35px 16px 24px;
+  text-align:center;
+}
+.profile-img{
+  width:96px;
+  height:96px;
+  border-radius:50%;
+  border:4px solid #fff;
+  object-fit:cover;
+}
+.profile-name{
+  font-size:20px;
+  font-weight:700;
+  margin-top:10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.v-badge {
+  background: #27ae60;
+  color: #fff;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  border: 1.5px solid #fff;
+}
+
+.verified{ font-size:14px; color:#e6fffa; }
+.rating-summary { margin-top: 10px; font-size: 15px; background: rgba(0,0,0,0.1); padding: 5px 12px; border-radius: 15px; display: inline-block; }
+
+/* Sections */
+.section{
+  background:#fff;
+  margin:12px;
+  padding:14px;
+  border-radius:12px;
+  box-shadow:0 2px 6px rgba(0,0,0,.06);
+}
+.section h3{ margin:0 0 10px; font-size:16px; color:#0A7CFF; }
+.info-row{ font-size:14px; margin-bottom:6px; }
+
+/* Skill Tags */
+.skill-tag {
+  display: inline-block;
+  background: #eef2ff;
+  color: #0A7CFF;
+  padding: 5px 10px;
+  border-radius: 6px;
+  font-size: 13px;
+  margin: 3px;
+  border: 1px solid #dbeafe;
+}
+
+/* Red Notice Section */
+.warning-box {
+  background: #fff5f5;
+  border: 1px solid #feb2b2;
+}
+.warning-box h3 { color: #e53e3e; }
+.warning-list {
+  color: #c53030;
+  font-size: 13px;
+  padding-left: 20px;
+  margin: 0;
+}
+.warning-list li { margin-bottom: 4px; }
+
+/* Buttons */
+.action-btn{
+  width:100%; padding:12px; border:none; border-radius:8px;
+  font-size:15px; font-weight:600; cursor:pointer;
+}
+.message-btn{ background:#0A7CFF; color:#fff; }
+.call-row{ display:flex; gap:8px; margin-top:8px; }
+.call-btn{ flex:1; background:#eef2ff; border:1px solid #dbeafe; }
+
+/* Star Rating Style */
+.stars {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 5px;
+}
+.stars span {
+  font-size: 35px;
+  cursor: pointer;
+  color: #ccc;
+}
+.stars span.active {
+  color: #f5b301;
+}
+.rating-status {
+  font-size: 13px;
+  color: #666;
+  margin-top: 5px;
+}
+
+/* Bottom Nav */
+.bottom-nav{
+  position:fixed; bottom:0; left:0; right:0;
+  height:64px; background:#fff; border-top:1px solid #ddd;
+  display:flex; justify-content:space-around; align-items:center;
+}
+.bottom-nav a{ text-decoration:none; color:#444; text-align:center; font-size:20px; }
+.bottom-nav .active{ color:#0A7CFF; font-weight:700; }
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<a href="#" class="edit-profile-btn">Edit Profile</a>
+
+<div class="profile-header">
+  <img src="https://i.pravatar.cc/150?img=12" class="profile-img">
+  <div class="profile-name">
+    Opu Khan 
+    <span class="v-badge">✓</span>
+  </div>
+  <div class="verified">Verified worker</div>
+  <div class="rating-summary">
+    ⭐ <span id="avgRating">4.6</span> / 5  
+    (<span id="ratingCount">1284</span> জন রেটিং দিয়েছে)
+  </div>
+</div>
+
+<div class="section">
+  <h3>Basic Info</h3>
+  <div class="info-row">👤 Username: opu_otw</div>
+  <div class="info-row">🧑‍💼 Role: worker and Job Provider</div>
+  <div class="info-row">⏱ কাজের ধরন: ফুলটাইম / পার্টটাইম</div>
+  <div class="info-row">🎂 <b>বয়স:</b> 28 বছর</div>
+  <div class="info-row">🎓 <b>শিক্ষাগত যোগ্যতা:</b> HSC</div>
+</div>
+
+<div class="section">
+  <h3>Contact & Location</h3>
+  <div class="info-row">📞 Phone: <span id="profilePhoneText" style="font-weight:bold; color:var(--primary);">আবেদন করার পর দেখুন</span></div>
+  <div class="info-row">📍 Location: <span id="profileLocationText">ঢাকা, মিরপুর</span></div>
+  
+  <button class="action-btn message-btn" id="profileMsgBtn">💬 Message</button>
+  <div class="call-row">
+    <button class="action-btn call-btn" id="profileAudioBtn">📞 Audio Call</button>
+    <button class="action-btn call-btn" id="profileVideoBtn">🎥 Video Call</button>
+  </div>
+</div>
+
+<div class="section">
+  <h3>Give Rating</h3>
+  <div class="stars" id="starBox">
+    <span data-val="1">★</span>
+    <span data-val="2">★</span>
+    <span data-val="3">★</span>
+    <span data-val="4">★</span>
+    <span data-val="5">★</span>
+  </div>
+  <div id="statusText" class="rating-status">রেটিং দিতে স্টারে ক্লিক করুন</div>
+</div>
+
+<div class="section">
+  <h3>যেসব কাজে আমি পারদর্শী</h3>
+  <div class="skill-tag">🍳 রান্না করা</div>
+  <div class="skill-tag">🧹 ক্লিনিং করা</div>
+  <div class="skill-tag">🌳 বাগান পরিচর্জা</div>
+  <div class="skill-tag">🛒 বাজার করা</div>
+  <div class="skill-tag">➕ অন্যান্য</div>
+</div>
+
+<div class="section warning-box">
+  <h3>যেসব কাজ করি না</h3>
+  <ul class="warning-list">
+    <li>অসামাজিক কোনো কাজ</li>
+    <li>আইন বিরোধী কোনো কাজ</li>
+    <li>মাদক বা অবৈধ পণ্যের সাথে জড়িত কোনো কাজ</li>
+    <li>অপরাধ মূলক কোনো কাজ</li>
+  </ul>
+</div>
+
+<div class="section">
+  <h3>More About</h3>
+  <p style="font-size:14px; margin:0; line-height: 1.5;">
+    আমি দায়িত্বের সঙ্গে কাজ সম্পন্ন করি। ।
+  </p>
+</div>
+
+</div>
+
+<div class="bottom-nav">
+  <a href="index.html" class="nav-item active">
+    <span class="nav-icon">🏠</span>
+    <span class="nav-text"></span>
+  </a>
+  <a href="message.html" class="nav-item">
+    <span class="nav-icon">💬</span>
+    <span class="nav-text"></span>
+  </a>
+  <a href="dashboard.html" class="nav-item">
+    <span class="nav-icon">📊</span>
+    <span class="nav-text"></span>
+  </a>
+  <a href="notification.html" class="nav-item">
+    <span class="nav-icon">🔔</span>
+    <span class="nav-text"></span>
+  </a>
+  <a href="profile.html" class="nav-item">
+    <span class="nav-icon">👤</span>
+    <span class="nav-text"></span>
+  </a>
+</div>
+
+<script>
+const stars = document.querySelectorAll("#starBox span");
+const avgRatingEl = document.getElementById("avgRating");
+const ratingCountEl = document.getElementById("ratingCount");
+const statusText = document.getElementById("statusText");
+
+let initialCount = 1284; 
+let initialAvg = 4.6;
+let initialTotalSum = initialAvg * initialCount;
+
+let userVoted = false; 
+let userRatingValue = 0;
+
+stars.forEach(star => {
+  star.addEventListener("click", () => {
+    let clickedStar = parseInt(star.getAttribute("data-val"));
+
+    if (userRatingValue === clickedStar) {
+      userVoted = false;
+      userRatingValue = 0;
+      statusText.innerText = "রেটিং বাতিল করা হয়েছে";
+      statusText.style.color = "#666";
+    } else {
+      userVoted = true;
+      userRatingValue = clickedStar;
+      statusText.innerText = "আপনি " + clickedStar + " স্টার দিয়েছেন";
+      statusText.style.color = "#27ae60";
+    }
+
+    let finalCount = initialCount;
+    let finalSum = initialTotalSum;
+
+    if (userVoted) {
+      finalCount = initialCount + 1;
+      finalSum = initialTotalSum + userRatingValue;
+    }
+
+    let newAvg = (finalSum / finalCount).toFixed(1);
+
+    avgRatingEl.innerText = newAvg;
+    ratingCountEl.innerText = finalCount;
+
+    stars.forEach(s => {
+      if (parseInt(s.getAttribute("data-val")) <= userRatingValue) {
+        s.classList.add("active");
+      } else {
+        s.classList.remove("active");
+      }
+    });
+  });
+});
+</script>
+
+</body>
+</html>

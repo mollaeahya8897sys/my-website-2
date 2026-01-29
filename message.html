@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Messenger UI</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #4f46e5;
+            --bg: #f3f4f6;
+            --card-radius: 18px;
+        }
+
+        body { margin: 0; background: #cbd5e1; font-family: 'Segoe UI', sans-serif; }
+
+        .app {
+            max-width: 450px;
+            margin: 0 auto;
+            background: white;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* --- Header --- */
+        .header { padding: 20px; display: flex; justify-content: space-between; align-items: center; }
+        .header h1 { margin: 0; font-size: 22px; font-weight: 800; color: #1e293b; }
+
+        /* --- Square Active Profiles --- */
+        .active-section {
+            display: flex;
+            overflow-x: auto;
+            padding: 0 20px 20px;
+            gap: 12px;
+            scrollbar-width: none;
+        }
+        .active-section::-webkit-scrollbar { display: none; }
+
+        .story-card {
+            min-width: 75px;
+            text-align: center;
+            cursor: pointer;
+        }
+
+        .square-img {
+            width: 70px;
+            height: 70px;
+            border-radius: var(--card-radius);
+            padding: 2px;
+            border: 2px solid var(--primary);
+            position: relative;
+        }
+
+        .square-img img {
+            width: 100%;
+            height: 100%;
+            border-radius: 15px;
+            object-fit: cover;
+        }
+
+        .dot {
+            width: 14px;
+            height: 14px;
+            background: #22c55e;
+            position: absolute;
+            bottom: -4px;
+            right: -4px;
+            border-radius: 6px;
+            border: 3px solid white;
+        }
+
+        .story-card span { font-size: 11px; font-weight: 600; display: block; margin-top: 6px; color: #475569; }
+
+        /* --- Chat List --- */
+        .chat-list { 
+            flex: 1; 
+            overflow-y: auto; 
+            background: #fff; 
+            border-radius: 35px 35px 0 0; 
+            box-shadow: 0 -10px 20px rgba(0,0,0,0.03); 
+            padding: 10px; 
+        }
+        .item { display: flex; padding: 15px; border-radius: 20px; align-items: center; cursor: pointer; transition: 0.2s; }
+        .item:hover { background: #f8fafc; }
+        .item img { width: 55px; height: 55px; border-radius: 18px; margin-right: 15px; }
+        .info { flex: 1; }
+        .info h4 { margin: 0; font-size: 16px; color: #1e293b; }
+        .info p { margin: 4px 0 0; font-size: 13px; color: #64748b; }
+
+        /* --- Navigation Bar --- */
+        .bottom-nav {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            padding: 12px 10px;
+            background: white;
+            border-top: 1px solid #f1f5f9;
+        }
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: #94a3b8;
+            cursor: pointer;
+            transition: 0.3s;
+            flex: 1;
+        }
+        .nav-item i { font-size: 20px; margin-bottom: 04px; }
+        .nav-item span { font-size: 20px; font-weight: 600; }
+        .nav-item.active { color: var(--primary); }
+
+        /* --- Chat Window --- */
+        #chat-window { display: none; flex-direction: column; height: 100vh; position: absolute; width: 100%; top: 0; left: 0; background: white; z-index: 10; }
+        
+        .chat-nav {
+            padding: 15px;
+            display: flex;
+            align-items: center;
+            border-bottom: 1px solid #f1f5f9;
+        }
+        .chat-nav img { width: 42px; height: 42px; border-radius: 12px; margin: 0 12px; }
+        .nav-icons { margin-left: auto; display: flex; gap: 18px; color: var(--primary); font-size: 18px; }
+        .nav-icons i { cursor: pointer; }
+
+        .chat-body { flex: 1; padding: 20px; overflow-y: auto; background: #f8fafc; display: flex; flex-direction: column; gap: 12px; }
+        .m { max-width: 75%; padding: 12px 16px; border-radius: 20px; font-size: 15px; line-height: 1.5; }
+        .m.me { align-self: flex-end; background: var(--primary); color: white; border-bottom-right-radius: 4px; box-shadow: 0 4px 12px rgba(79, 70, 229, 0.2); }
+        .m.other { align-self: flex-start; background: white; color: #334155; border-bottom-left-radius: 4px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+
+        /* --- Chat Footer --- */
+        .chat-footer {
+            padding: 12px 18px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: white;
+            border-top: 1px solid #f1f5f9;
+        }
+        .chat-footer i { font-size: 20px; color: #94a3b8; cursor: pointer; transition: 0.2s; }
+        .chat-footer i:hover { color: var(--primary); }
+        
+        .input-box {
+            flex: 1;
+            background: #f1f5f9;
+            border-radius: 15px;
+            padding: 10px 15px;
+            display: flex;
+            align-items: center;
+        }
+        .input-box input { border: none; background: transparent; outline: none; width: 100%; font-size: 14px; }
+        
+        .send-circle {
+            background: var(--primary);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="app" id="list-view">
+        <div class="header">
+            <h1>Inbox</h1>
+            <i class="fa-solid fa-user-plus" style="color: #64748b;"></i>
+        </div>
+
+        <div class="active-section" id="active-tray"></div>
+
+        <div class="chat-list" id="main-list"></div>
+
+       <div class="bottom-nav">
+  <a href="index.html" class="nav-item active">
+    <span class="nav-icon">🏠</span>
+    <span class="nav-text"></span>
+  </a>
+  <a href="message.html" class="nav-item">
+    <span class="nav-icon">💬</span>
+    <span class="nav-text"></span>
+  </a>
+  <a href="dashboard.html" class="nav-item">
+    <span class="nav-icon">📊</span>
+    <span class="nav-text"></span>
+  </a>
+  <a href="notification.html" class="nav-item">
+    <span class="nav-icon">🔔</span>
+    <span class="nav-text"></span>
+  </a>
+  <a href="profile.html" class="nav-item">
+    <span class="nav-icon">👤</span>
+    <span class="nav-text"></span>
+  </a>
+</div>
+        </div>
+    </div>
+
+    <div id="chat-window">
+        <div class="chat-nav">
+            <i class="fa-solid fa-arrow-left" onclick="closeChat()"></i>
+            <img id="c-img" src="">
+            <div>
+                <b id="c-name" style="font-size: 16px;"></b><br>
+                <small style="color: #22c55e; font-weight: 600;">Active Now</small>
+            </div>
+            <div class="nav-icons">
+                <i class="fa-solid fa-phone" title="Audio Call"></i>
+                <i class="fa-solid fa-video" title="Video Call"></i>
+                <i class="fa-solid fa-circle-info"></i>
+            </div>
+        </div>
+
+        <div class="chat-body" id="chat-box">
+            <div class="m other">আসসালামু আলাইকুম! প্রোফাইলটা কেমন লাগছে?</div>
+            <div class="m me">অসাধারণ! চারকোনা আইকনগুলো বেশ ইউনিক।</div>
+        </div>
+
+        <div class="chat-footer">
+            <i class="fa-solid fa-circle-plus" title="Attach File"></i>
+            <i class="fa-solid fa-image" title="Gallery"></i>
+            <div class="input-box">
+                <input type="text" id="msg-in" placeholder="Write a message..." onkeypress="if(event.key=='Enter')send()">
+            </div>
+            <i class="fa-solid fa-microphone" title="Record Voice"></i>
+            <div class="send-circle" onclick="send()">
+                <i class="fa-solid fa-paper-plane" style="color: white; margin: 0;"></i>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const users = [
+            { id: 1, name: "Sabbir Rahman", img: "https://i.pravatar.cc/150?u=a1", last: "কবে ফ্রি আছেন?" },
+            { id: 2, name: "Ayesha Siddiqua", img: "https://i.pravatar.cc/150?u=a2", last: "ফাইলটি পাঠানো হয়েছে।" },
+            { id: 3, name: "Rakib Hasan", img: "https://i.pravatar.cc/150?u=a3", last: "ওকে বস!" },
+            { id: 4, name: "Ishrat Jahan", img: "https://i.pravatar.cc/150?u=a4", last: "হাহা, তাই নাকি?" },
+            { id: 5, name: "Mehedi Redoy", img: "https://i.pravatar.cc/150?u=a5", last: "আমি দেখছি বিষয়ট।" }
+        ];
+
+        function load() {
+            const tray = document.getElementById('active-tray');
+            const list = document.getElementById('main-list');
+
+            tray.innerHTML = users.map(u => `
+                <div class="story-card" onclick="openChat('${u.name}', '${u.img}')">
+                    <div class="square-img">
+                        <img src="${u.img}">
+                        <div class="dot"></div>
+                    </div>
+                    <span>${u.name.split(' ')[0]}</span>
+                </div>
+            `).join('');
+
+            list.innerHTML = users.map(u => `
+                <div class="item" onclick="openChat('${u.name}', '${u.img}')">
+                    <img src="${u.img}">
+                    <div class="info">
+                        <h4>${u.name}</h4>
+                        <p>${u.last}</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function openChat(name, img) {
+            document.getElementById('chat-window').style.display = 'flex';
+            document.getElementById('c-name').innerText = name;
+            document.getElementById('c-img').src = img;
+        }
+
+        function closeChat() {
+            document.getElementById('chat-window').style.display = 'none';
+        }
+
+        function send() {
+            const input = document.getElementById('msg-in');
+            if(!input.value) return;
+            const box = document.getElementById('chat-box');
+            const d = document.createElement('div');
+            d.className = 'm me';
+            d.innerText = input.value;
+            box.appendChild(d);
+            input.value = '';
+            box.scrollTop = box.scrollHeight;
+        }
+
+        // নেভিগেশন একটিভ করার ফাংশন
+        function setActive(el) {
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            el.classList.add('active');
+        }
+
+        load();
+    </script>
+</body>
+</html>
